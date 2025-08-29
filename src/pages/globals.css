@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+    --font-display: 'Inter var', 'sans-serif';
+
+    --color-primary-pink: #d65780;
+    --color-secondary-pink: #e8d7f1;
+    --color-almost-black: #141415;
+}
