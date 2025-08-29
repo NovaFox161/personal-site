@@ -1,0 +1,24 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Make build script executable
+      - name: Correct file permissions
+        run: chmod +x ./build.sh
+
+        # Run our build script to build and deploy
+      - name: Build and deploy
+        env:
+          SCW_USER: ${{ secrets.SCW_USER }}
+          SCW_SECRET: ${{ secrets.SCW_SECRET }}
+        run: ./build.sh
